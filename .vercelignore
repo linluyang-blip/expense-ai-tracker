@@ -1,0 +1,7 @@
+# 部署到 Vercel 時不要上傳的檔案
+# 環境變數（API 金鑰、資料庫連線）改在 Vercel 專案設定裡設定
+.env*
+node_modules
+.next
+.git
+*.tsbuildinfo
