@@ -1,8 +1,12 @@
 import { analyzeText } from "@/lib/gemini";
 import { connectDB } from "@/lib/mongodb";
+import { requireUser } from "@/lib/session";
 import { ExpenseModel } from "@/models/Expense";
 
 export async function POST(request: Request) {
+  const user = await requireUser();
+  if (user instanceof Response) return user;
+
   let text: unknown;
   try {
     ({ text } = await request.json());
@@ -23,10 +27,10 @@ export async function POST(request: Request) {
 
     await connectDB();
     const saved = await ExpenseModel.insertMany(
-      records.map((r) => ({ ...r, rawText: text, date: new Date(r.date) }))
+      records.map((r) => ({ ...r, userId: user.id, rawText: text, date: new Date(r.date) }))
     );
 
-    return Response.json({ records: saved });
+    return Response.json({ records: saved.map((r) => ({ ...r.toObject(), recordedBy: user.name })) });
   } catch (err) {
     console.error("[api/analyze]", err);
     const message = err instanceof Error ? err.message : "未知錯誤";

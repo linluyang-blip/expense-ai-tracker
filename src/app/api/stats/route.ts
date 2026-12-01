@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import { monthRange, yearRange } from "@/lib/month";
+import { requireUser } from "@/lib/session";
 import { ExpenseModel } from "@/models/Expense";
 
 export type MonthAmount = { month: string; total: number; count: number }; // month = "YYYY-MM"
@@ -38,6 +39,9 @@ export type StatsResponse = {
 export async function GET(request: Request) {
   await connection(); // 資料隨時會變，每次請求都即時計算
 
+  const user = await requireUser(); // 需要登入才能看
+  if (user instanceof Response) return user;
+
   const params = new URL(request.url).searchParams;
   const year = params.get("year");
   const kind = year !== null ? "year" : "month";
@@ -55,6 +59,7 @@ export async function GET(request: Request) {
       total: number;
       count: number;
     }>([
+      // 共同記帳本：統計所有人的紀錄
       { $match: { date: { $gte: range.start, $lt: range.end } } },
       {
         $group: {

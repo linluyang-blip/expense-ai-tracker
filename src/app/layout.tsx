@@ -13,19 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI 記帳本",
+  title: "Lin的AI家庭記帳本",
   description: "用一句話記帳，AI 自動分類",
-  appleWebApp: { capable: true, title: "AI 記帳本", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Lin的AI家庭記帳本", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // 讓內容延伸到瀏海／Home 條區域，再用 safe-area 內距補回
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-  ],
+  themeColor: "#f6f7fb", // 固定明亮風格
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

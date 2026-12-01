@@ -1,29 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f4f4f5;
-  --foreground: #18181b;
-}
-
+/* ── 設計 token：明亮風格（固定淺色，不跟隨系統深色模式）──────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --font-mono: var(--font-geist-mono);
+
+  /* 版面底色 / 文字 / 分隔線 */
+  --color-canvas: #f6f7fb;
+  --color-ink: #161827;
+  --color-ink-soft: #5d6178;
+  --color-ink-faint: #9a9fb5;
+  --color-line: #eceef5;
+
+  /* 品牌色：明亮的藍紫 */
+  --color-brand-50: #f3f2ff;
+  --color-brand-100: #e8e6ff;
+  --color-brand-200: #d3cfff;
+  --color-brand-300: #b1a9ff;
+  --color-brand-400: #8f82ff;
+  --color-brand-500: #6e5bff;
+  --color-brand-600: #5b45f2;
+  --color-brand-700: #4934cf;
+
+  /* 收入 / 錯誤 */
+  --color-income: #0e9f6e;
+  --color-danger: #e5484d;
+
+  /* 柔和的卡片陰影 */
+  --shadow-card: 0 1px 2px rgb(22 24 39 / 0.04), 0 6px 20px -8px rgb(22 24 39 / 0.1);
+  --shadow-float: 0 10px 30px -10px rgb(91 69 242 / 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 金額使用等寬數字，對齊整齊 */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* 橫向滑動的日期列不顯示捲軸 */
@@ -32,6 +53,11 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* 品牌漸層（摘要卡、主要按鈕） */
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #7b61ff 0%, #5b45f2 45%, #3b82f6 100%);
 }
 
 @keyframes sheet-up {
@@ -44,9 +70,26 @@ body {
     opacity: 0;
   }
 }
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
 .animate-sheet-up {
-  animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .animate-fade-in {
   animation: fade-in 0.2s ease-out;
+}
+.animate-rise-in {
+  animation: rise-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-rise-in {
+    animation: none;
+  }
 }
